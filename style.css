@@ -1,0 +1,401 @@
+* { 
+    box-sizing: border-box; 
+}
+
+body, html { 
+    margin: 0; 
+    padding: 0; 
+    height: 100%; 
+    font-family: sans-serif; 
+}
+
+.wrapper {
+    min-height: 100vh;
+    background: url('meme/Rug.png') no-repeat center center fixed;
+    background-size: cover;
+    padding: 20px;
+}
+
+a, a:visited {
+    color: black;
+    text-decoration: none;
+}
+
+.top-nav {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 40px 105px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.links {
+    display: flex;
+    gap: 40px;
+    font-size: 1.2rem;
+}
+
+.links a:hover {
+    /* СТИЛИЗУЙ ЭФФЕКТ ПРИ НАВЕДЕНИИ НА ССЫЛКИ! ДОБАВЬ ЦВЕТ ИЛИ АНИМАЦИЮ! */
+    text-decoration: underline;
+}
+
+.main-content {
+    display: flex;
+    gap: 33px;
+    align-items: flex-start; 
+}
+
+.sidebar {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 25px;
+    width: 250px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.filter-group h3 {
+    /* СТИЛИЗУЙ ЭТОТ ЗАГОЛОВОК H3! ПОМЕНЯЙ ЦВЕТ, ШРИФТ И ОТСТУПЫ! */
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+}
+
+/* Класс для выпадающего списка выбора года */
+.control-element {
+    /* СТИЛИЗУЙ ВЫПАДАЮЩИЙ СПИСОК! СДЕЛАЙ ЕГО БОЛЕЕ СОВРЕМЕННЫМ И КРАСИВЫМ! */
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 3px solid #000000;
+    background: white;
+    cursor: pointer;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.category-btn {
+    /* СТИЛИЗУЙ ЭТИ КНОПКИ! ДОБАВЬ ИНТЕРЕСНЫЙ ФОН, РАМКИ ИЛИ СКРУГЛЕНИЯ УГЛОВ! */
+    background: white;
+    border: 3px solid #000000;
+    padding: 10px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.category-btn:hover, .category-btn.active {
+    /* НАСТРОЙ ЭФФЕКТ АКТИВНОЙ КНОПКИ И ПОВЕДЕНИЕ ПРИ НАВЕДЕНИИ МЫШИ! */
+    background: #000000;
+    color: white;
+}
+
+.gallery-section {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 40px;
+    flex: 1;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    /* СТИЛИЗУЙ ГЛАВНЫЙ ЗАГОЛОВОК ГАЛЕРЕИ! */
+    margin-top: 0;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.meme-card {
+    /* СТИЛИЗУЙ КАРТОЧКУ МЕМА! ПРИДУМАЙ ИНТЕРЕСНЫЙ ДИЗАЙН, ТЕНИ ИЛИ НЕОБЫЧНЫЕ РАМКИ! */
+    border: 3px solid #000000;
+    padding: 20px;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.meme-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.meme-card img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #eee;
+}
+
+.meme-details {
+    display: none;
+    width: 100%;
+    text-align: left;
+    border-top: 2px dashed #000;
+    padding-top: 15px;
+    margin-top: 5px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.meme-card.expanded .meme-details {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+.meme-card.expanded {
+    /* СТУДЕНТ, СТИЛИЗУЙ РАСКРЫТУЮ КАРТОЧКУ! ПОПРОБУЙ ИЗМЕНИТЬ ЕЙ ЦВЕТ ИЛИ ФОН! */
+    border-color: #ff4500;
+}
+/* Дополнительные стили для редактора */
+.create-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.create-content h2 {
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.editor-container {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Левая панель */
+.editor-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.tool-group {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.tool-group h3 {
+    margin: 0 0 15px 0;
+    font-size: 16px;
+    color: #333;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.tool-row {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tool-row label {
+    min-width: 80px;
+    font-size: 14px;
+    color: #555;
+    font-weight: 500;
+}
+
+.tool-row input[type="text"],
+.tool-row select {
+    flex: 1;
+    padding: 8px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.tool-row input[type="text"]:focus,
+.tool-row select:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.tool-row input[type="range"] {
+    flex: 1;
+    min-width: 100px;
+}
+
+.tool-row input[type="color"] {
+    width: 50px;
+    height: 40px;
+    padding: 2px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.tool-row input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#fontSizeValue {
+    min-width: 45px;
+    text-align: center;
+    font-weight: 500;
+}
+
+/* Кнопки */
+.btn-primary,
+.btn-secondary {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 5px 5px 5px 0;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,123,255,0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+/* Правая панель - превью */
+.editor-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    min-height: 500px;
+}
+
+.meme-container {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+}
+
+.meme-container canvas {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    background: #fff;
+}
+
+.hint {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #999;
+    font-size: 18px;
+    pointer-events: none;
+    text-align: center;
+}
+
+/* Адаптив */
+@media (max-width: 1024px) {
+    .editor-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    
+    .editor-tools {
+        order: 2;
+    }
+    
+    .editor-preview {
+        order: 1;
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 600px) {
+    .editor-container {
+        padding: 15px;
+        border-radius: 8px;
+    }
+    
+    .tool-group {
+        padding: 15px;
+    }
+    
+    .tool-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .tool-row label {
+        min-width: auto;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+    .main-content { 
+        flex-direction: column; 
+    }
+    
+    .sidebar, .gallery-section { 
+        width: 100%; 
+    }
+    
+    .top-nav {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+    
+    .links { 
+        gap: 15px; 
+        font-size: 1rem; 
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .wrapper { 
+        padding: 10px; 
+    }
+}

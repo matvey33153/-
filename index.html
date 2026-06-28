@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mem.ru</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <header class="top-nav">
+        <div class="logo">mem.ru</div>
+        <nav class="links">
+            <a href="#">главная</a>
+            <a href="trends.html">тренды</a>
+            <a href="create.html">создать мем</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <aside class="sidebar">
+
+            <div class="filter-group">
+                <label for="yearSelect"><h3>Выбери год</h3></label>
+                <select id="yearSelect" class="control-element">
+                    <option value="all">Все годы</option>
+                    </select>
+            </div>
+
+            <div class="filter-group">
+                <h3>Категория</h3>
+                <div class="category-list">
+                    <button class="category-btn active" data-category="all">Все</button>
+                    <button class="category-btn" data-category="new">Новые</button>
+                    <button class="category-btn" data-category="old">Старые</button>
+                    <button class="category-btn" data-category="funny">Смешные</button>
+                    <button class="category-btn" data-category="boring">Скучные</button>
+                </div>
+            </div>
+        </aside>
+
+        <section class="gallery-section">
+            <h2>Галерея мемов</h2>
+            
+            <div class="grid" id="memeGrid"></div>
+        </section>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

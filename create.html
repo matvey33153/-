@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mem.ru - Создать мем</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+    <header class="top-nav">
+        <div class="logo">mem.ru</div>
+        <nav class="links">
+            <a href="index.html">главная</a>
+            <a href="trends.html">тренды</a>
+            <a href="create.html" class="active">создать мем</a>
+        </nav>
+    </header>
+
+    <div class="main-content create-content">
+        <h2>🎨 Редактор мемов</h2>
+        
+        <div class="editor-container">
+            <!-- Левая панель - инструменты -->
+            <div class="editor-tools">
+                <div class="tool-group">
+                    <h3>Загрузка изображения</h3>
+                    <input type="file" id="imageUpload" accept="image/*">
+                    <button id="loadExampleBtn" class="btn-secondary">Загрузить пример</button>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Текст</h3>
+                    <div class="tool-row">
+                        <label>Верхний текст:</label>
+                        <input type="text" id="topText" placeholder="Введите текст" value="Верхний текст">
+                    </div>
+                    <div class="tool-row">
+                        <label>Нижний текст:</label>
+                        <input type="text" id="bottomText" placeholder="Введите текст" value="Нижний текст">
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Настройки текста</h3>
+                    <div class="tool-row">
+                        <label>Размер:</label>
+                        <input type="range" id="fontSize" min="20" max="80" value="40">
+                        <span id="fontSizeValue">40px</span>
+                    </div>
+                    <div class="tool-row">
+                        <label>Цвет:</label>
+                        <input type="color" id="textColor" value="#FFFFFF">
+                    </div>
+                    <div class="tool-row">
+                        <label>Обводка:</label>
+                        <input type="color" id="strokeColor" value="#000000">
+                    </div>
+                    <div class="tool-row">
+                        <label>Шрифт:</label>
+                        <select id="fontFamily">
+                            <option value="Arial, sans-serif">Arial</option>
+                            <option value="Impact, sans-serif" selected>Impact</option>
+                            <option value="Comic Sans MS, cursive">Comic Sans</option>
+                            <option value="Times New Roman, serif">Times New Roman</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tool-group">
+                    <h3>Действия</h3>
+                    <button id="downloadBtn" class="btn-primary">💾 Скачать мем</button>
+                    <button id="resetBtn" class="btn-secondary">🔄 Сбросить</button>
+                </div>
+            </div>
+
+            <!-- Правая панель - предпросмотр -->
+            <div class="editor-preview">
+                <div class="meme-container">
+                    <canvas id="memeCanvas" width="600" height="500"></canvas>
+                    <p class="hint">Загрузите изображение или используйте пример</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="create.js"></script>
+
+</body>
+</html>
